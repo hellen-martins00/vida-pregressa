@@ -1,0 +1,56 @@
+<div class="header-container">
+    <h2>Cadastro de Candidato</h2>
+</div>
+
+<form [formGroup]="form">
+    <div style="display: flex; gap: 10px; align-items: flex-start;">
+        <!-- nome do Candidato -->
+        <mat-form-field appearance="outline" style="flex: 1;">
+            <mat-label>Nome</mat-label>
+            <input matInput formControlName="nome">
+        </mat-form-field>
+
+        <!-- cpf -->
+        <mat-form-field appearance="outline" style="flex: 1;">
+            <mat-label>CPF</mat-label>
+            <input matInput formControlName="cpf">
+        </mat-form-field>
+    </div>
+
+    <div style="display: flex; gap: 10px; margin-top: 20px;">
+        <!-- classificação -->
+        <mat-form-field appearance="outline" style="flex: 1;">
+            <mat-label>Classificação</mat-label>
+            <input matInput formControlName="classificacao" type="number">
+        </mat-form-field>
+
+        <!-- nome da mãe -->
+        <mat-form-field appearance="outline" style="flex: 1;">
+            <mat-label>Nome da Mãe</mat-label>
+            <input matInput formControlName="nomeMae">
+        </mat-form-field>
+    </div>
+
+    <div style="display: flex; gap: 10px; margin-top: 20px;">
+        <!-- concurso dropdown -->
+        <mat-form-field appearance="outline" style="flex: 1;">
+          <mat-label>Concurso</mat-label>
+          <mat-select formControlName="concurso">
+            <mat-option *ngFor="let concurso of concursos" [value]="concurso.id">
+                {{ concurso.nome }}
+              </mat-option> 
+          </mat-select>
+        </mat-form-field>
+      </div>
+
+    <!-- botões -->
+    <div style="margin-top: 20px;">
+        <button mat-button color="primary" (click)="cadastrarCandidato()">
+            {{ isEditMode ? 'Atualizar' : 'Cadastrar' }}
+        </button>
+
+        <button mat-button color="primary" type="button" (click)="limparFormulario();" class="btn btn-danger">
+            Limpar
+        </button>
+    </div>
+</form>

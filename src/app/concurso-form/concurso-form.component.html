@@ -1,0 +1,69 @@
+<div class="header-container">
+  
+    <h2>Cadastro de Concurso</h2>
+    
+</div>
+
+<form [formGroup]="form">
+    <div style="display: flex; gap: 10px; align-items: flex-start;">
+        <!-- nome do concurso -->
+        <mat-form-field appearance="outline" style="flex: 1;">
+            <mat-label>Nome do Concurso</mat-label>
+            <input matInput formControlName="nome">
+        </mat-form-field>
+
+        <!-- banca -->
+        <mat-form-field appearance="outline" style="flex: 1;">
+            <mat-label>Banca</mat-label>
+            <input matInput formControlName="banca">
+        </mat-form-field>
+    </div>
+
+    <div style="display: flex; gap: 10px; margin-top: 20px;">
+        <!-- descrição -->
+        <mat-form-field appearance="outline" style="flex: 1;">
+            <mat-label>Descrição</mat-label>
+            <textarea matInput formControlName="descricao"></textarea>
+        </mat-form-field>
+
+        <!-- status -->
+        <mat-form-field appearance="outline" style="flex: 2;">
+            <mat-label>Status</mat-label>
+            <mat-select formControlName="status">
+                <mat-option value="Ativo">Ativo</mat-option>
+                <mat-option value="Inativo">Inativo</mat-option>
+            </mat-select>
+        </mat-form-field>
+    </div>
+
+    <div style="display: flex; gap: 10px; margin-top: 20px;">
+        <!-- data de início -->
+        <mat-form-field appearance="outline" style="flex: 1;">
+            <mat-label>Data de Início</mat-label>
+            <input matInput [matDatepicker]="pickerInicio" formControlName="dataInicio">
+            <mat-datepicker-toggle matIconSuffix [for]="pickerInicio"></mat-datepicker-toggle>
+            <mat-datepicker #pickerInicio></mat-datepicker>
+        </mat-form-field>
+
+        <!-- data de término -->
+        <mat-form-field appearance="outline" style="flex: 1;">
+            <mat-label>Data de Término</mat-label>
+            <input matInput [matDatepicker]="pickerTermino" formControlName="dataTermino">
+            <mat-datepicker-toggle matIconSuffix [for]="pickerTermino"></mat-datepicker-toggle>
+            <mat-datepicker #pickerTermino></mat-datepicker>
+        </mat-form-field>
+    </div>
+
+    <!-- botões -->
+    <div style="margin-top: 20px;">
+        <button mat-button color="primary" (click)="cadastrarProduto()">
+            {{ isEditMode ? 'Atualizar' : 'Cadastrar' }}
+          </button>
+          
+          <button mat-button color="primary" type="button" (click)="limparFormulario();" class="btn btn-danger">
+            Limpar
+          </button>
+    </div>
+</form>
+
+

@@ -1,0 +1,28 @@
+<header>
+  <div class="logo">Vida Pregressa</div>
+  <nav>
+    <ul>
+      <li><a (click)="router.navigate(['/home'])">Home</a></li>
+      <li><a (click)="router.navigate(['/listar-concursos'])">Lista de Concursos</a></li>
+      <li><a (click)="router.navigate(['/listar-candidatos'])">Lista de Candidatos</a></li>
+    </ul>
+  </nav>
+</header>
+
+<main class="content">
+  <router-outlet></router-outlet>
+</main>
+
+<footer>
+  <p>&copy; 2025 Cadastro de Concursos. Todos os direitos reservados.</p>
+  <p>
+    <a href="#">Política de Privacidade</a> | 
+    <a href="#">Termos de Serviço</a>
+  </p>
+  <p>
+    Email: 
+    <a href="mailto:hellenmartinsdaraujo@gmail.com">
+      hellenmartinsdaraujogmail.com
+    </a>
+  </p>
+</footer>

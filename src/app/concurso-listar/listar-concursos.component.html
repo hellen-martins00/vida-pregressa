@@ -1,0 +1,52 @@
+<div class="header-container">
+  
+  <h2>Lista de Concursos</h2>
+  
+  <form [formGroup]="form" class="form-container">
+    <mat-form-field>
+      <mat-label>Pesquisar</mat-label>
+      <input matInput formControlName="filtro" (keyup)="applyFilter($event)" placeholder="Ex. Mia" #input>
+    </mat-form-field>
+
+    <button mat-button color="primary" (click)="navegarParaCadastro()">Cadastrar</button>
+  </form>
+</div>
+
+<table mat-table [dataSource]="concursos" class="mat-elevation-z8">
+  
+  <ng-container matColumnDef="id">
+    <th mat-header-cell *matHeaderCellDef> ID </th>
+    <td mat-cell *matCellDef="let concurso"> {{ concurso.id }} </td>
+  </ng-container>
+
+  <ng-container matColumnDef="nome">
+    <th mat-header-cell *matHeaderCellDef> Nome </th>
+    <td mat-cell *matCellDef="let concurso"> {{ concurso.nome }} </td>
+  </ng-container>
+
+  <ng-container matColumnDef="descricao">
+    <th mat-header-cell *matHeaderCellDef> Descrição </th>
+    <td mat-cell *matCellDef="let concurso"> {{ concurso.descricao }} </td>
+  </ng-container>
+
+  <ng-container matColumnDef="status">
+    <th mat-header-cell *matHeaderCellDef> Status </th>
+    <td mat-cell *matCellDef="let concurso"> {{ concurso.status }} </td>
+  </ng-container>
+
+  <ng-container matColumnDef="acao">
+    <th mat-header-cell *matHeaderCellDef> Ação </th>
+    <td mat-cell *matCellDef="let concurso">
+      <button mat-button (click)="excluirConcurso(concurso.id)" color="warn" aria-label="Excluir concurso">
+        <mat-icon>delete</mat-icon>
+      </button>
+      <button mat-button (click)="editarConcurso(concurso.id)" color="primary" aria-label="Editar concurso">
+        <mat-icon>edit</mat-icon>
+      </button>
+    </td>
+  </ng-container>
+
+  <tr mat-header-row *matHeaderRowDef="['id', 'nome', 'descricao', 'status', 'acao']"></tr>
+  <tr mat-row *matRowDef="let row; columns: ['id', 'nome', 'descricao', 'status', 'acao'];"></tr>
+  
+</table>

@@ -1,0 +1,29 @@
+mat-grid-tile {
+    background: rgb(255, 255, 255);
+  }
+
+  mat-card {
+    background-color: aliceblue;
+  }
+
+  .btn-cadastrar {
+    background-color: #4caf50;
+    color: white;
+    border: none;
+}
+
+.btn-cadastrar:hover {
+    background-color: #45a049;
+}
+
+.btn-limpar {
+    color: #4caf50;
+    border: 1px solid #4caf50;
+    background-color: transparent;
+}
+
+.btn-limpar:hover {
+    color: white;
+    background-color: #a4a4a4;
+    border: 1px solid #6a6a6a;
+}
